@@ -1,0 +1,27 @@
+{
+    "geode": "5.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "prostocheelik-hub.auto-decor",
+    "name": "Auto Decor",
+    "version": "v1.0.0",
+    "developer": "prostocheelik-hub",
+    "description": "Smart AI-assisted auto-decoration and structure filler for Geometry Dash 2.2091.",
+    "repository": "https://github.com",
+    "dependencies": [
+        {
+            "id": "geode.node-ids",
+            "version": ">=1.20.0",
+            "importance": "required"
+        }
+    ],
+    "tags": [
+        "editor",
+        "enhancement",
+        "utility"
+    ]
+}
