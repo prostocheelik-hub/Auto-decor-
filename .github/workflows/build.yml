@@ -7,24 +7,25 @@ on:
 
 jobs:
   build:
-    name: Build for ${{ matrix.platform }}
+    name: Build for ${{ matrix.target }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        platform: [android64, android32, win]
+        target: [Android64, Android32, Win64]
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Build Geode mod
-        uses: geode-sdk/build-geode-mod@v1
+        id: build
+        uses: geode-sdk/build-geode-mod@main
         with:
-          platform: ${{ matrix.platform }}
-          sdk: v5.0.0
+          target: ${{ matrix.target }}
+          sdk: given
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: prostocheelik-hub.auto-decor-${{ matrix.platform }}
-          path: build/*.geode
+          name: prostocheelik-hub.auto-decor-${{ matrix.target }}
+          path: ${{ steps.build.outputs.build-output }}
