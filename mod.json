@@ -12,13 +12,9 @@
     "developer": "prostocheelik-hub",
     "description": "Smart AI-assisted auto-decoration and structure filler for Geometry Dash 2.2091.",
     "repository": "https://github.com",
-    "dependencies": [
-        {
-            "id": "geode.node-ids",
-            "version": ">=1.25.0",
-            "importance": "required"
-        }
-    ],
+    "dependencies": {
+        "geode.node-ids": ">=1.25.0"
+    },
     "tags": [
         "editor",
         "enhancement",
