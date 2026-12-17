@@ -27,11 +27,13 @@ struct GridPosHash {
     }
 };
 
-class AutoDecorPopup : public geode::Popup<EditorUI*> {
+class AutoDecorPopup : public geode::Popup {
 protected:
     EditorUI* m_editorUI = nullptr;
 
-    bool setup(EditorUI* editor) override {
+    bool init(EditorUI* editor) {
+        if (!Popup::init(260.f, 200.f)) return false;
+
         m_editorUI = editor;
         this->setTitle("Auto Decor AI");
 
@@ -188,7 +190,7 @@ protected:
 public:
     static AutoDecorPopup* create(EditorUI* editor) {
         auto ret = new AutoDecorPopup();
-        if (ret && ret->initAnchored(260.f, 200.f, editor)) {
+        if (ret && ret->init(editor)) {
             ret->autorelease();
             return ret;
         }
