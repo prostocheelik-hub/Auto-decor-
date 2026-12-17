@@ -4,6 +4,7 @@
 #include <vector>
 #include <cmath>
 #include <random>
+#include <string>
 
 using namespace geode::prelude;
 
@@ -75,6 +76,11 @@ protected:
         return true;
     }
 
+    void spawnObj(LevelEditorLayer* layer, const std::string& setupStr) {
+        std::string mutableStr = setupStr;
+        layer->createObjectsFromSetup(mutableStr);
+    }
+
     void runAIDecorator(DecorStyle style) {
         if (!m_editorUI) return;
 
@@ -137,14 +143,10 @@ protected:
 
         for (const auto& cell : fillPositions) {
             CCPoint worldPos = {cell.x * 30.f + 15.f, cell.y * 30.f + 15.f};
-            editorLayer->createObjectsFromSetup(
-                fmt::format("1,{},2,{},3,{},21,1,24,-1;", fillBlockID, worldPos.x, worldPos.y)
-            );
+            spawnObj(editorLayer, fmt::format("1,{},2,{},3,{},21,1,24,-1;", fillBlockID, worldPos.x, worldPos.y));
 
             if (style == DecorStyle::CyberCore && chance(rng) <= 35) {
-                editorLayer->createObjectsFromSetup(
-                    fmt::format("1,{},2,{},3,{},21,2,24,1;", detailID, worldPos.x, worldPos.y)
-                );
+                spawnObj(editorLayer, fmt::format("1,{},2,{},3,{},21,2,24,1;", detailID, worldPos.x, worldPos.y));
             }
         }
 
@@ -157,24 +159,16 @@ protected:
             CCPoint worldPos = {cell.x * 30.f + 15.f, cell.y * 30.f + 15.f};
 
             if (topEmpty) {
-                editorLayer->createObjectsFromSetup(
-                    fmt::format("1,{},2,{},3,{},6,0,24,3;", edgeDecorID, worldPos.x, worldPos.y + 12.f)
-                );
+                spawnObj(editorLayer, fmt::format("1,{},2,{},3,{},6,0,24,3;", edgeDecorID, worldPos.x, worldPos.y + 12.f));
             }
             if (bottomEmpty) {
-                editorLayer->createObjectsFromSetup(
-                    fmt::format("1,{},2,{},3,{},6,180,24,3;", edgeDecorID, worldPos.x, worldPos.y - 12.f)
-                );
+                spawnObj(editorLayer, fmt::format("1,{},2,{},3,{},6,180,24,3;", edgeDecorID, worldPos.x, worldPos.y - 12.f));
             }
             if (leftEmpty) {
-                editorLayer->createObjectsFromSetup(
-                    fmt::format("1,{},2,{},3,{},6,270,24,3;", edgeDecorID, worldPos.x - 12.f, worldPos.y)
-                );
+                spawnObj(editorLayer, fmt::format("1,{},2,{},3,{},6,270,24,3;", edgeDecorID, worldPos.x - 12.f, worldPos.y));
             }
             if (rightEmpty) {
-                editorLayer->createObjectsFromSetup(
-                    fmt::format("1,{},2,{},3,{},6,90,24,3;", edgeDecorID, worldPos.x + 12.f, worldPos.y)
-                );
+                spawnObj(editorLayer, fmt::format("1,{},2,{},3,{},6,90,24,3;", edgeDecorID, worldPos.x + 12.f, worldPos.y));
             }
         }
 
