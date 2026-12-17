@@ -1,0 +1,30 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build for ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [android64, android32, win]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          platform: ${{ matrix.platform }}
+          sdk: v5.0.0
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prostocheelik-hub.auto-decor-${{ matrix.platform }}
+          path: build/*.geode
